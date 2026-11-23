@@ -7,7 +7,7 @@ marker) so it never interferes with other repos:
   2. Creating a NEW file directly in the repo root  (scripts/outputs belong in experiments/ or src/).
   3. Creating a NEW file inside an UNDECLARED top-level directory  (every substantial artifact must
      live in a declared home: experiments/ for runs, deliverables/<slug>/ for derived artifacts like
-     talks/manuscripts, src/ for reusable code, notebooks/ for exploration). This is what stops a
+     talks/manuscripts, src/ for reusable code; notebooks live inside their experiment). This is what stops a
      stray `talk/` or `analysis_v2/` from silently appearing at the top level.
 
 Editing files that already exist (anywhere) is allowed. NOTE: this only sees the Write/Edit family;
@@ -29,7 +29,7 @@ ALLOWED_ROOT = {
 # The only directories allowed directly under the repo root. Everything substantial lives in one of
 # these; a new top-level dir means an undeclared, unregistered artifact — block it.
 ALLOWED_ROOT_DIRS = {
-    "src", "data", "experiments", "deliverables", "notebooks", "docs", "tests", "slurm",
+    "src", "data", "experiments", "deliverables", "docs", "tests", "slurm",
     "mlruns", ".git", ".github", ".ipynb_checkpoints", ".pytest_cache", "__pycache__",
 }
 
@@ -75,7 +75,7 @@ def main():
         sys.stderr.write(
             f"[Lab Standard] Blocked: don't create new files in the project root ('{target.name}'). "
             f"Put run code/outputs in experiments/<exp-id>/ (use /new-experiment), reusable code in "
-            f"src/, exploration in notebooks/. See AGENTS.md."
+            f"src/, notebooks in experiments/<exp-id>/notebooks/. See AGENTS.md."
         )
         sys.exit(2)
 

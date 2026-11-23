@@ -11,7 +11,7 @@ layout. The result becomes unreadable and unreproducible.
 ## Decision
 This project follows the Lab Standard (`~/.claude/lab-standard/STANDARD.md`):
 - Reusable code in `src/`, one self-contained folder per run under `experiments/`, exploration in
-  `notebooks/`, decisions recorded as ADRs here in `docs/decisions/`.
+  notebooks inside each experiment, decisions recorded as ADRs here in `docs/decisions/`.
 - `data/raw/` is immutable; nothing is written to the repo root.
 - Each run is self-describing (manifest with git commit + env + seed; metrics in MLflow).
 - `AGENTS.md` is the always-read map; a global rule + a path-guard hook keep every session consistent.

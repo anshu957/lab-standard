@@ -17,7 +17,6 @@ humans and AI agents is **[AGENTS.md](AGENTS.md)** — read it first. In short:
 - `src/{{PKG}}/` — reusable library code
 - `experiments/exp-NNNN_slug/` — one self-contained folder per run (code + config + outputs + provenance)
 - `experiments/INDEX.md` — registry of everything tried, and its outcome
-- `notebooks/` — exploration only
 - `docs/decisions/` — why things are the way they are (ADRs)
 - `data/raw/` — read-only inputs (git-ignored; real data lives at the path in config)
 

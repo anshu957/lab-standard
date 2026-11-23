@@ -82,6 +82,7 @@ def new(root: Path, slug: str) -> str:
     if d.exists():
         sys.exit(f"{d} already exists")
     d.mkdir(parents=True)
+    (d / "notebooks").mkdir()  # notebooks live with the experiment they explore
     (d / "config.yaml").write_text(_CONFIG_STUB)
     (d / "run.py").write_text(_RUN_STUB.replace("__NAME__", name))
     (d / "README.md").write_text(_README_STUB.replace("__NAME__", name))

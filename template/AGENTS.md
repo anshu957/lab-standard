@@ -28,9 +28,8 @@ Appending a dated entry to **`WORKLOG.md`** (what you did / why / result / what'
 - `data/raw/`        — **READ ONLY.** Original inputs. Never modify, overwrite, or delete. (A hook blocks this.)
 - `data/processed/`  — Derived data. Regenerable; safe to overwrite.
 - `src/{{PKG}}/`      — Reusable, importable, tested library code. **Add new utilities HERE**, not in scripts.
-- `experiments/`     — One folder per run: `exp-NNNN_slug/`. **All new run code + ALL its outputs go inside its own folder** (figures, metrics, logs, SLURM .err/.out). Never scatter outputs elsewhere.
+- `experiments/`     — One folder per run: `exp-NNNN_slug/`. **All new run code + ALL its outputs go inside its own folder** (figures, notebooks, metrics, logs, SLURM .err/.out). Never scatter outputs elsewhere.
 - `deliverables/`    — Derived artifacts built FROM experiments (talks, manuscripts, reports): `deliverables/<slug>/`, each with a README naming the experiments it draws on. NOT a run (no hypothesis/metrics).
-- `notebooks/`       — Exploration & narrative only. Naming: `<phase>.<n>-<initials>-<desc>.ipynb` (phase 0 explore, 1 clean, 2 viz, 3 model, 4 publish).
 - `docs/decisions/`  — Architecture Decision Records (ADRs), numbered and immutable.
 - **NEVER write scripts or outputs to the repo root, or create a new top-level directory.** Everything substantial has a declared home above. (A hook blocks stray root files + undeclared top-level dirs; `just check` is the commit-time backstop.)
 
@@ -39,7 +38,7 @@ Appending a dated entry to **`WORKLOG.md`** (what you did / why / result / what'
 - Use a **class only when an object owns state that outlives one call** (a fitted model, a config, a loader) — never to hold analysis math.
 - A specific run/analysis      → `experiments/exp-NNNN_slug/run.py` that *imports* `src/{{PKG}}/` and writes only into its own folder.
 - A derived artifact (talk, paper) → `deliverables/<slug>/` with a README pointing back to its source experiments.
-- A quick look                 → a numbered notebook.
+- A notebook (look, explain, explore) → `experiments/exp-NNNN_slug/notebooks/NN_<desc>.ipynb`, inside the experiment it belongs to. A quick look with no experiment yet → start one (`/new-experiment`).
 - A decision that shapes the project → a new ADR.
 
 ## Experiment provenance (automatic)

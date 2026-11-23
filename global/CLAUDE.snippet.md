@@ -11,7 +11,7 @@ Where things go:
 - Reusable code → `src/<pkg>/` (importable, tested). Don't duplicate logic into scripts.
 - A new run/experiment → `experiments/exp-NNNN_slug/` via the `/new-experiment` skill.
   ALL of its outputs (figures, metrics, logs, SLURM .err/.out) stay inside that folder.
-- Exploration → `notebooks/`. A cross-cutting decision → an ADR in `docs/decisions/`.
+- Notebooks → inside their experiment, `experiments/exp-NNNN_slug/notebooks/`. A cross-cutting decision → an ADR in `docs/decisions/`.
 - NEVER write scripts/outputs to the repo root. NEVER modify `data/raw/`.
 - **RAM-monitor every job (hook-enforced).** Run python/R/`just run` as `bash ~/.claude/hooks/memwatch.sh <cmd>` (kills at `MEMWATCH_CAP_GB`, default 70% of RAM, or system free < 1 GB). Write memory-light code (no full AnnData copies; `del` + `gc` per loop). Report the `peak_rss` line.
 

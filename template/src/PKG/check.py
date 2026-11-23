@@ -28,7 +28,7 @@ ALLOWED_ROOT = {
 }
 # Keep in sync with ALLOWED_ROOT_DIRS in ~/.claude/hooks/guard_paths.py.
 ALLOWED_ROOT_DIRS = {
-    "src", "data", "experiments", "deliverables", "notebooks", "docs", "tests", "slurm",
+    "src", "data", "experiments", "deliverables", "docs", "tests", "slurm",
     "mlruns", ".git", ".github", ".ipynb_checkpoints", ".pytest_cache", "__pycache__",
 }
 # Names that legitimately recur in run scripts and are NOT a duplication smell.
