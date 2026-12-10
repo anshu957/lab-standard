@@ -54,7 +54,8 @@ replaces it.
    suggested next step in plain sentences, never as labelled lines ("Next:", "Not sure:").
    The notebook draws this as a card with the question boxed on top.
    Anything Anshul may copy or run (a command, a path, code) goes in its own fenced code
-   block, never inside a sentence; the notebook tags each block "/code N", which copies it whole.
+   block, never inside a sentence; the notebook puts a copy button
+   under each block (one click copies it whole; /code N does the same).
 7. **Sources, always, as the last line.** "Sources:" then the items separated by "; "
    (URLs of papers or pages, or the folders/files the facts came from), or "none needed,
    because …" when the reply is pure reasoning. The notebook draws them as a dim footnote.
